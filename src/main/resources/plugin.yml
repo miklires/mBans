@@ -1,11 +1,11 @@
 name: mBans
 version: ${version}
 main: io.github.miklires.mbans.MBans
-api-version: '26.3'
+api-version: '26.4'
 author: miklires
 description: Cross-server punishment management for Paper networks
 load: STARTUP
-folia-supported: true
+folia-supported: false
 softdepend: [PlaceholderAPI]
 libraries:
   - com.zaxxer:HikariCP:6.2.1

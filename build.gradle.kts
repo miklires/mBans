@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.miklires"
-version = "1.2.1"
+version = "1.2.1-paper26.4-beta.1"
 
 modrinth {
     token.set(System.getenv("MODRINTH_TOKEN") ?: "")
@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.169-beta")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.71-alpha")
     compileOnly("me.clip:placeholderapi:2.11.7")
     implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("com.google.code.gson:gson:2.14.0")
@@ -48,7 +48,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testRuntimeOnly("com.h2database:h2:2.3.232")
-    testRuntimeOnly("io.papermc.paper:paper-api:26.3.build.169-beta")
+    testRuntimeOnly("io.papermc.paper:paper-api:26.4.build.71-alpha")
 }
 
 tasks {
