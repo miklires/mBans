@@ -33,7 +33,6 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.169-beta")
     compileOnly("me.clip:placeholderapi:2.11.7")
-    implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("com.google.code.gson:gson:2.14.0")
     compileOnly("com.maxmind.geoip2:geoip2:5.2.0")
 
@@ -70,7 +69,6 @@ tasks {
         exclude("module-info.class")
 
         mergeServiceFiles()
-        relocate("org.bstats", "io.github.miklires.mbans.libs.bstats")
         relocate("com.google.gson", "io.github.miklires.mbans.libs.gson")
     }
 

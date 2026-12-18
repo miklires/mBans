@@ -163,8 +163,6 @@ public class ConfigManager {
                 .map(template -> template.type() == type).orElse(false)).sorted().toList();
     }
 
-    public boolean isMetricsEnabled() { return cfg().getBoolean("metrics.enabled", true); }
-    public int getBstatsId() { return Math.max(0, cfg().getInt("metrics.bstats-id", 0)); }
     public boolean isUpdateCheckEnabled() { return cfg().getBoolean("updates.enabled", true); }
     public String getModrinthProjectId() { return cfg().getString("updates.modrinth-project-id", ""); }
     public boolean isMojangLookupEnabled() { return cfg().getBoolean("profiles.mojang-lookup", true); }

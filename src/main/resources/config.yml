@@ -155,10 +155,6 @@ imports:
     user: ""
     password: ""
 
-metrics:
-  enabled: true
-  bstats-id: 33351
-
 updates:
   enabled: true
   modrinth-project-id: "mbans"

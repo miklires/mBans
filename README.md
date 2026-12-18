@@ -14,7 +14,6 @@
   </p>
 
   <p>
-    <a href="https://bstats.org/plugin/bukkit/mBans/33351"><img alt="bStats" src="https://img.shields.io/badge/bStats-33351-2F9BE6?style=for-the-badge"></a>
     <a href="https://github.com/miklires/mBans/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/miklires/mBans?style=for-the-badge"></a>
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-5382A1?style=for-the-badge">
   </p>
@@ -39,7 +38,7 @@ The backend plugin supports Paper, Purpur, and Folia 26.3. The proxy module bloc
 - Discord embeds with per-type webhooks and an optional appeal button
 - optional local GeoLite2 country filtering and an authenticated read-only REST API
 - vanilla JSON and adaptive JDBC migration with dry-run support
-- English and Russian messages, bStats, and Modrinth update checks
+- English and Russian messages
 
 ## Requirements
 
@@ -82,7 +81,6 @@ The main sections are:
 - `geoip`: local MMDB filename and ISO country allow/block lists
 - `rest-api`: localhost bind, port, and bearer token
 - `appeals`: enable in-game submissions and cap message length
-- `metrics` and `updates`: bStats and Modrinth update discovery
 
 Missing defaults are added without replacing existing values. `/mbans reload` reloads messages and safe settings; storage, network, REST, and GeoIP changes require a restart. See [configuration](docs/CONFIGURATION.md).
 
@@ -151,9 +149,9 @@ The vanilla profile reads `banned-players.json` and `banned-ips.json`. JDBC URLs
 - `mBans-1.2.1.jar`: Paper, Purpur, and Folia backend
 - `mBans-Velocity-1.2.1.jar`: Velocity login enforcement
 
-## Telemetry and updates
+## Privacy
 
-mBans uses [bStats plugin ID 33351](https://bstats.org/plugin/bukkit/mBans/33351) for anonymous usage statistics. Disable collection with `metrics.enabled: false`. The update checker reads the public Modrinth project and can be disabled independently with `updates.enabled: false`.
+The plugin does not send usage telemetry to external services. The optional update check reads public Modrinth release metadata. It does not send server statistics or install updates. To turn it off, set `updates.enabled: false`.
 
 ## Build
 

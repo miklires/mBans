@@ -101,8 +101,6 @@ public class MBans extends JavaPlugin {
         getServer().getPluginManager().registerEvents(chatEvidenceService, this);
         getServer().getPluginManager().registerEvents(muserGui, this);
 
-        int bstatsId = configManager.getBstatsId();
-        if (configManager.isMetricsEnabled() && bstatsId > 0) new org.bstats.bukkit.Metrics(this, bstatsId);
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new MBansExpansion(this).register();
         }

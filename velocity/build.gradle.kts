@@ -40,7 +40,6 @@ dependencies {
     implementation("com.mysql:mysql-connector-j:9.1.0")
     implementation("org.mariadb.jdbc:mariadb-java-client:3.5.1")
     implementation("org.postgresql:postgresql:42.7.12")
-    implementation("org.bstats:bstats-velocity:3.1.0")
     implementation("com.maxmind.geoip2:geoip2:5.2.0")
 }
 
@@ -51,7 +50,6 @@ tasks {
         archiveFileName.set("mBans-Velocity-${project.version}.jar")
         mergeServiceFiles()
         relocate("com.zaxxer.hikari", "io.github.miklires.mbans.velocity.libs.hikari")
-        relocate("org.bstats", "io.github.miklires.mbans.velocity.libs.bstats")
         exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     }
     build { dependsOn(shadowJar) }

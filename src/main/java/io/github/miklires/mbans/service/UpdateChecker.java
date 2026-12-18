@@ -30,7 +30,7 @@ public final class UpdateChecker {
             URI uri = URI.create("https://api.modrinth.com/v2/project/" + project
                     + "/version?loaders=%5B%22paper%22%5D&include_changelog=false");
             HttpRequest request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(8))
-                    .header("User-Agent", "miklires/mBans/" + plugin.getPluginMeta().getVersion())
+                    .header("User-Agent", "miklires/mBans")
                     .header("Accept", "application/json").GET().build();
             HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() != 200) {

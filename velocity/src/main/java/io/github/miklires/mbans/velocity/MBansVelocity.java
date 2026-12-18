@@ -11,7 +11,6 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
-import org.bstats.velocity.Metrics;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
@@ -27,17 +26,15 @@ public class MBansVelocity {
     private final ProxyServer proxy;
     private final Logger logger;
     private final Path dataDirectory;
-    private final Metrics.Factory metricsFactory;
     private BanStore store;
     private GeoBlocker geoBlocker;
     private VelocityConfig config;
 
     @Inject
-    public MBansVelocity(ProxyServer proxy, Logger logger, @DataDirectory Path dataDirectory, Metrics.Factory metricsFactory) {
+    public MBansVelocity(ProxyServer proxy, Logger logger, @DataDirectory Path dataDirectory) {
         this.proxy = proxy;
         this.logger = logger;
         this.dataDirectory = dataDirectory;
-        this.metricsFactory = metricsFactory;
     }
 
     @Subscribe
@@ -46,7 +43,6 @@ public class MBansVelocity {
             config = VelocityConfig.load(dataDirectory);
             store = new BanStore(config);
             geoBlocker = new GeoBlocker(dataDirectory, config);
-            if (config.bstatsId() > 0) metricsFactory.make(this, config.bstatsId());
             logger.info("mBans Velocity enabled");
         } catch (Exception e) {
             throw new IllegalStateException("Could not initialize mBans Velocity", e);

@@ -5,7 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-public record VelocityConfig(String jdbcUrl, String user, String password, int poolSize, int bstatsId,
+public record VelocityConfig(String jdbcUrl, String user, String password, int poolSize,
                              boolean geoIpEnabled, String geoIpDatabase, String geoIpAllowed,
                              String geoIpBlocked, String geoIpDeniedMessage) {
 
@@ -22,7 +22,6 @@ public record VelocityConfig(String jdbcUrl, String user, String password, int p
         values.putIfAbsent("user", "mbans");
         values.putIfAbsent("password", "");
         values.putIfAbsent("pool-size", "3");
-        values.putIfAbsent("bstats-id", "0");
         values.putIfAbsent("geoip-enabled", "false");
         values.putIfAbsent("geoip-database", "GeoLite2-Country.mmdb");
         values.putIfAbsent("geoip-allowed-countries", "");
@@ -38,7 +37,6 @@ public record VelocityConfig(String jdbcUrl, String user, String password, int p
         }
         return new VelocityConfig(url, values.getProperty("user"), values.getProperty("password"),
                 boundedInt(values.getProperty("pool-size"), 1, 16, 3),
-                boundedInt(values.getProperty("bstats-id"), 0, Integer.MAX_VALUE, 0),
                 Boolean.parseBoolean(values.getProperty("geoip-enabled")),
                 values.getProperty("geoip-database"), values.getProperty("geoip-allowed-countries"),
                 values.getProperty("geoip-blocked-countries"), values.getProperty("geoip-denied-message"));
